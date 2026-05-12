@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Выбери свой волшебный дневник — для мечт, благодарности, вдохновения или маленьких побед ✨">
+  <title>🌷 Выбери свой дневник | feekool.github.io</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --pink-light: #fff0f5;
+      --pink-soft: #ffd6e8;
+      --pink-main: #ff8fb3;
+      --pink-dark: #ff6b9d;
+      --purple-soft: #f0e6f5;
+      --gold-soft: #fff4e6;
+      --green-soft: #e8f7ee;
+      --text-dark: #4a3a4a;
+      --text-light: #7a6f7f;
+      --white: #ffffff;
+      --shadow: 0 10px 30px rgba(255, 133, 180, 0.25);
+      --shadow-hover: 0 15px 40px rgba(255, 107, 157, 0.4);
+      --shadow-glow: 0 0 25px rgba(255, 158, 187, 0.5);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, var(--pink-light) 0%, #fff9fb 30%, var(--purple-soft) 70%, var(--gold-soft) 100%);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Плавающие декорации */
+    .decor {
+      position: fixed;
+      font-size: 1.6rem;
+      animation: float 8s ease-in-out infinite;
+      opacity: 0.65;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .decor:nth-child(1){top:5%;left:5%;animation-delay:0s}
+    .decor:nth-child(2){top:15%;right:8%;animation-delay:1.5s;font-size:1.3rem}
+    .decor:nth-child(3){bottom:10%;left:8%;animation-delay:3s}
+    .decor:nth-child(4){bottom:20%;right:6%;animation-delay:1s;font-size:1.5rem}
+    .decor:nth-child(5){top:40%;left:3%;animation-delay:2.5s}
+    .decor:nth-child(6){top:65%;right:10%;animation-delay:0.5s}
+    .decor:nth-child(7){top:25%;right:2%;animation-delay:2s;font-size:1.2rem}
+    .decor:nth-child(8){bottom:35%;left:12%;animation-delay:1.8s}
+
+    @keyframes float {
+      0%,100%{transform:translateY(0) rotate(0deg)}
+      50%{transform:translateY(-28px) rotate(7deg)}
+    }
+    @keyframes pulse {0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+    @keyframes sparkle{0%,100%{opacity:1}50%{opacity:0.5}}
+    @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+    .container{max-width:1200px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+
+    /* Header */
+    header{
+      padding:30px 0;text-align:center;position:relative;
+    }
+    .logo{
+      font-family:'Pacifico',cursive;font-size:clamp(1.8rem,4vw,2.5rem);
+      color:var(--pink-dark);display:inline-flex;align-items:center;gap:10px;
+      animation:pulse 4s ease-in-out infinite;
+    }
+    .logo-icon{font-size:1.8rem;animation:bounce 2.5s ease-in-out infinite}
+
+    /* Hero */
+    .hero{
+      text-align:center;padding:20px 0 40px;
+    }
+    .hero-title{
+      font-family:'Pacifico',cursive;
+      font-size:clamp(2rem,6vw,3.2rem);
+      color:var(--pink-dark);
+      margin-bottom:15px;
+      text-shadow:2px 2px 5px rgba(255,158,187,0.4);
+    }
+    .hero-subtitle{
+      font-size:clamp(1.1rem,3vw,1.4rem);
+      color:var(--text-light);
+      max-width:700px;
+      margin:0 auto 25px;
+    }
+    .hero-tip{
+      background:var(--white);
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 20px;
+      border-radius:50px;
+      font-size:0.95rem;
+      box-shadow:var(--shadow);
+      animation:fadeInUp 0.6s ease;
+    }
+
+    /* Options Grid */
+    .options-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+      padding:20px 0 50px;
+    }
+
+    .option-card{
+      background:var(--white);
+      border-radius:28px;
+      padding:30px 25px;
+      text-align:center;
+      box-shadow:var(--shadow);
+      transition:all 0.4s ease;
+      position:relative;
+      overflow:hidden;
+      cursor:pointer;
+      text-decoration:none;
+      color:inherit;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      animation:fadeInUp 0.6s ease backwards;
+    }
+    .option-card:nth-child(1){animation-delay:0.1s;border-top:4px solid var(--pink-main)}
+    .option-card:nth-child(2){animation-delay:0.2s;border-top:4px solid #9b7fd9}
+    .option-card:nth-child(3){animation-delay:0.3s;border-top:4px solid var(--gold-main)}
+    .option-card:nth-child(4){animation-delay:0.4s;border-top:4px solid #7fd9a3}
+
+    .option-card::before{
+      content:"";
+      position:absolute;
+      top:0;left:0;right:0;bottom:0;
+      background:linear-gradient(135deg,transparent 60%,rgba(255,200,220,0.15));
+      opacity:0;
+      transition:opacity 0.3s ease;
+      pointer-events:none;
+    }
+
+    .option-card:hover{
+      transform:translateY(-10px) scale(1.02);
+      box-shadow:var(--shadow-hover),var(--shadow-glow);
+    }
+    .option-card:hover::before{opacity:1}
+
+    .option-emoji{
+      font-size:3.5rem;
+      margin-bottom:15px;
+      display:block;
+      animation:bounce 2.8s ease-in-out infinite;
+    }
+    .option-card:nth-child(2) .option-emoji{animation-delay:0.3s}
+    .option-card:nth-child(3) .option-emoji{animation-delay:0.6s}
+    .option-card:nth-child(4) .option-emoji{animation-delay:0.9s}
+
+    .option-title{
+      font-weight:700;
+      font-size:1.3rem;
+      margin-bottom:10px;
+      color:var(--pink-dark);
+      line-height:1.3;
+    }
+
+    .option-desc{
+      font-size:0.95rem;
+      color:var(--text-light);
+      margin-bottom:20px;
+      flex-grow:1;
+    }
+
+    .option-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 14px;
+      background:var(--pink-soft);
+      border-radius:20px;
+      font-size:0.85rem;
+      font-weight:600;
+      color:var(--pink-dark);
+      margin-bottom:15px;
+    }
+
+    .option-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:12px 28px;
+      background:linear-gradient(135deg,var(--pink-main),var(--pink-dark));
+      color:white;
+      border-radius:50px;
+      font-weight:700;
+      font-size:1rem;
+      text-decoration:none;
+      transition:all 0.3s ease;
+      box-shadow:0 6px 20px rgba(255,107,157,0.3);
+    }
+    .option-link:hover{
+      transform:translateY(-2px);
+      box-shadow:0 10px 30px rgba(255,107,157,0.45);
+    }
+
+    .option-card:nth-child(2) .option-badge{background:#e8d5f2;color:#7d5fb3}
+    .option-card:nth-child(2) .option-link{background:linear-gradient(135deg,#9b7fd9,#7d5fb3);box-shadow:0 6px 20px rgba(125,95,179,0.3)}
+    .option-card:nth-child(2) .option-link:hover{box-shadow:0 10px 30px rgba(125,95,179,0.45)}
+
+    .option-card:nth-child(3) .option-badge{background:#fff4d6;color:#c9943a}
+    .option-card:nth-child(3) .option-link{background:linear-gradient(135deg,#ffc97a,#e6a84a);box-shadow:0 6px 20px rgba(230,168,74,0.3);color:#5a4a3a}
+    .option-card:nth-child(3) .option-link:hover{box-shadow:0 10px 30px rgba(230,168,74,0.45)}
+
+    .option-card:nth-child(4) .option-badge{background:#d6f0e2;color:#4a9b7a}
+    .option-card:nth-child(4) .option-link{background:linear-gradient(135deg,#7fd9a3,#5fc991);box-shadow:0 6px 20px rgba(95,201,145,0.3)}
+    .option-card:nth-child(4) .option-link:hover{box-shadow:0 10px 30px rgba(95,201,145,0.45)}
+
+    /* Footer */
+    footer{
+      text-align:center;
+      padding:30px 20px 50px;
+      color:var(--text-light);
+      font-size:0.9rem;
+      border-top:1px solid rgba(255,133,180,0.2);
+      margin-top:20px;
+    }
+    footer a{color:var(--pink-dark);text-decoration:none}
+    footer a:hover{text-decoration:underline}
+
+    /* Responsive */
+    @media(max-width:600px){
+      .options-grid{grid-template-columns:1fr;gap:20px}
+      .option-card{padding:25px 20px}
+      .option-emoji{font-size:3rem}
+      .hero-title{font-size:2rem}
+    }
+
+    .sparkle:hover{animation:sparkle 0.4s ease;cursor:default}
+
+    /* Анимация появления при скролле */
+    .fade-in{opacity:0;transform:translateY(25px);transition:opacity 0.6s ease,transform 0.6s ease}
+    .fade-in.visible{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+<body>
+
+  <!-- Декоративные элементы -->
+  <span class="decor sparkle">✨</span>
+  <span class="decor sparkle">🌸</span>
+  <span class="decor sparkle">💖</span>
+  <span class="decor sparkle">🦋</span>
+  <span class="decor sparkle">🌷</span>
+  <span class="decor sparkle">💫</span>
+  <span class="decor sparkle">🌟</span>
+  <span class="decor sparkle">🎀</span>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        <span class="logo-icon">🌷</span>
+        feekool.github.io
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1 class="hero-title">✨ Выбери свой волшебный дневник ✨</h1>
+      <p class="hero-subtitle">
+        Четыре пути к счастью, вдохновению и росту. 
+        Какой отзовётся в твоём сердце сегодня? 💕
+      </p>
+      <div class="hero-tip">
+        <span>💡</span>
+        Нажми на карточку — и начни своё путешествие
+      </div>
+    </div>
+  </section>
+
+  <!-- Options -->
+  <main class="container">
+    <div class="options-grid">
+      
+      <!-- Option 1 -->
+      <a href="https://feekool.github.io/promo-girls-1/" class="option-card fade-in" target="_blank">
+        <span class="option-emoji">✨</span>
+        <span class="option-badge">🎀 Для мечтательниц</span>
+        <h3 class="option-title">Твой волшебный дневник желаний</h3>
+        <p class="option-desc">Записывай мечты, отслеживай исполнение, верь в чудеса. Красивые шаблоны и магия в каждом дне.</p>
+        <span class="option-link">🌷 Открыть дневник →</span>
+      </a>
+
+      <!-- Option 2 -->
+      <a href="https://feekool.github.io/promo-girls-3/" class="option-card fade-in" target="_blank">
+        <span class="option-emoji">🙏</span>
+        <span class="option-badge">💛 Для души</span>
+        <h3 class="option-title">Дневник благодарности</h3>
+        <p class="option-desc">Записывай 3 хорошие вещи каждый день — и заметь, как меняется твоя жизнь. Практика счастья.</p>
+        <span class="option-link">🌼 Начать практику →</span>
+      </a>
+
+      <!-- Option 3 -->
+      <a href="https://feekool.github.io/promo-girls-2/" class="option-card fade-in" target="_blank">
+        <span class="option-emoji">🚀</span>
+        <span class="option-badge">✨ Для вдохновения</span>
+        <h3 class="option-title">Начать волшебство</h3>
+        <p class="option-desc">Быстрый старт: создай дневник за 1 минуту, выбери дизайн и напиши первое желание. Магия ждёт!</p>
+        <span class="option-link">💫 Начать сейчас →</span>
+      </a>
+
+      <!-- Option 4 -->
+      <a href="https://feekool.github.io/promo-girls-4/" class="option-card fade-in" target="_blank">
+        <span class="option-emoji">🏆</span>
+        <span class="option-badge">🎯 Для роста</span>
+        <h3 class="option-title">Твои маленькие победы</h3>
+        <p class="option-desc">Отмечай достижения каждой недели — и увидишь, как далеко ты уже зашёл(шла). Радуйся прогрессу!</p>
+        <span class="option-link">🎉 Отмечать победы →</span>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>🌸 С любовью и магией • <a href="https://feekool.github.io" target="_blank">feekool.github.io</a> • 2026 🌸</p>
+      <p style="margin-top:10px;font-size:0.85rem;opacity:0.85">
+        💕 Выбери то, что нужно тебе сегодня. Все дневники бесплатны и приватны 💕
+      </p>
+      <p style="margin-top:12px;font-size:0.8rem;opacity:0.7">
+        ✨ Мечтай • Благодари • Действуй • Празднуй ✨
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Плавная прокрутка и анимация появления
+    document.addEventListener('DOMContentLoaded', () => {
+      // Анимация появления карточек при скролле
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {threshold: 0.1, rootMargin: '0px 0px -30px 0px'});
+
+      document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+      });
+
+      // Эффект при наведении на карточку (дополнительный)
+      document.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('mouseenter', function(){
+          this.style.zIndex = '10';
+        });
+        card.addEventListener('mouseleave', function(){
+          this.style.zIndex = '1';
+        });
+      });
+
+      // Лёгкий параллакс для декораций
+      document.addEventListener('mousemove', (e) => {
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+        document.querySelectorAll('.decor').forEach((el, i) => {
+          const speed = (i + 1) * 0.5;
+          const moveX = (x - 0.5) * speed * 20;
+          const moveY = (y - 0.5) * speed * 20;
+          el.style.transform = `translate(${moveX}px, ${moveY}px)`;
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
